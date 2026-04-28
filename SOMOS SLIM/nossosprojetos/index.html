@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Projetos - Somos Slim</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+    <style>
+        .portfolio-section {
+            padding: 180px 0 100px; /* Aumentado para garantir que comece abaixo do menu */
+            background: var(--bg-1);
+            min-height: 100vh;
+        }
+
+        .intro-text {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 0 0 0;
+            text-align: center;
+        }
+
+        .main-p {
+            font-size: clamp(18px, 2.5vw, 22px); /* Reduzido conforme solicitado */
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        .sub-p {
+            font-size: clamp(14px, 1.8vw, 17px); /* Reduzido conforme solicitado */
+            color: var(--gold);
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .diferenciais {
+            margin-bottom: 70px;
+        }
+
+        .diferenciais h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+            opacity: 0.5;
+            color: var(--text);
+        }
+
+        .diferenciais ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .diferenciais li {
+            font-size: 14px;
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 10px 25px;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.5);
+            transition: 0.3s;
+            color: var(--text);
+        }
+
+        .diferenciais li:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 3.5vw, 28px);
+            font-style: italic;
+            color: var(--text);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 30px;
+            display: inline-block;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+            padding: 0;
+            margin-top: 40px;
+            /* Quebra o max-width do container para ocupar a tela toda */
+            width: calc(100vw - 96px);
+            max-width: 100%;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-item {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .project-credits {
+            margin-top: 12px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text);
+            opacity: 0.5;
+            text-align: center;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .credit-logo {
+            height: 28px;
+            width: auto;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .credit-logo:hover {
+            opacity: 1;
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info h3 {
+            color: #fff;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .project-info p {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .view-btn {
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 11px;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 10px 24px;
+            border-radius: 30px;
+            display: inline-block;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .project-item:hover .project-info h3,
+        .project-item:hover .project-info p,
+        .project-item:hover .view-btn {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                width: 100%;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                width: 100%;
+                gap: 12px;
+            }
+
+            .portfolio-section {
+                padding: 120px 0 80px;
+            }
+
+            .main-p {
+                font-size: 16px;
+            }
+
+            .sub-p {
+                font-size: 13px;
+            }
+
+            /* Em touch, mostrar overlay sempre visível */
+            .project-overlay {
+                opacity: 0;
+            }
+
+            .project-item:active .project-overlay {
+                opacity: 1;
+            }
+
+            .project-info h3 {
+                font-size: 16px;
+            }
+
+            .credit-logo {
+                height: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                width: 100%;
+                gap: 16px;
+            }
+
+            .portfolio-section {
+                padding: 100px 0 60px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- PILL NAV -->
+    <div class="pill-nav-container">
+      <nav class="pill-nav">
+        <a href="../index.html"><span data-lang-pt>Home</span><span data-lang-en>Home</span><span data-lang-es>Inicio</span></a>
+        <a href="../projetos/index.html" class="active"><span data-lang-pt>Projetos</span><span data-lang-en>Projects</span><span data-lang-es>Proyectos</span></a>
+        
+        <div class="pill-lang-toggle">
+          <button class="lang-btn active" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </nav>
+    </div>
+
+    <section class="portfolio-section">
+        <div class="container">
+            <div class="intro-text">
+                <p class="main-p">
+                    <span data-lang-pt="Projetos que refletem excelência"
+                          data-lang-en="Projects that reflect excellence"
+                          data-lang-es="Proyectos que reflejan excelencia">
+                        Projetos que refletem excelência
+                    </span>
+                </p>
+                <p class="sub-p">
+                    <span data-lang-pt="Uma curadoria de obras conduzidas com parceiros de referência."
+                          data-lang-en="A curatorship of works led by reference partners."
+                          data-lang-es="Una curaduría de obras dirigidas con socios de referencia.">
+                        Uma curadoria de obras conduzidas com parceiros de referência.
+                    </span>
+                </p>
+                
+                <p class="signature">
+                    <span data-lang-pt="Arquitetura, engenharia e execução em sintonia."
+                          data-lang-en="Architecture, engineering, and execution in harmony."
+                          data-lang-es="Arquitectura, ingeniería y ejecución en sintonía.">
+                        Arquitetura, engenharia e execução em sintonia.
+                    </span>
+                </p>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projeto 1 -->
+                <div class="project-card">
+                    <div class="project-item" data-project-id="1">
+                        <img src="projeto1.jpg" alt="Casa Tropical">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>CASA TROPICAL</h3>
+                                <p>SÃO PAULO - BRASIL</p>
+                                <span class="view-btn" data-lang-pt="Ver Detalhes" data-lang-en="View Details" data-lang-es="Ver Detalles">Ver Detalhes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-credits">
+                        <img src="logo-tb-architects.png" alt="TB Architects" class="credit-logo">
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="project-card">
+                    <div class="project-item" data-project-id="2">
+                        <img src="projeto2.jpg" alt="Casa Contemporânea">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>CASA CONTEMPORÂNEA</h3>
+                                <p>SÃO PAULO - BRASIL</p>
+                                <span class="view-btn" data-lang-pt="Ver Detalhes" data-lang-en="View Details" data-lang-es="Ver Detalles">Ver Detalhes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-credits">
+                        <img src="logo-tb-architects.png" alt="TB Architects" class="credit-logo">
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="project-card">
+                    <div class="project-item" data-project-id="3">
+                        <img src="projeto3.jpg" alt="Residência Infinity">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>RESIDÊNCIA INFINITY</h3>
+                                <p>SÃO PAULO - BRASIL</p>
+                                <span class="view-btn" data-lang-pt="Ver Detalhes" data-lang-en="View Details" data-lang-es="Ver Detalles">Ver Detalhes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-credits" data-lang-pt="Créditos: —" data-lang-en="Credits: —" data-lang-es="Créditos: —">Créditos: —</div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-item" data-project-id="4">
+                        <img src="p4_1.jpg" alt="Casa Aurora">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>CASA AURORA</h3>
+                                <p>CURITIBA - BRASIL</p>
+                                <span class="view-btn" data-lang-pt="Ver Detalhes" data-lang-en="View Details" data-lang-es="Ver Detalles">Ver Detalhes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-credits" data-lang-pt="Créditos: —" data-lang-en="Credits: —" data-lang-es="Créditos: —">Créditos: —</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="premium-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Col 1: Logo & Copy -->
+          <div class="footer-col footer-logo-section">
+            <img src="../assets/logo-slim-gold.png" alt="Slim Logo">
+            <p class="footer-copy">Site Desenvolvido por MDigital. 2026.<br>Todos os Direitos Reservados</p>
+          </div>
+          
+          <!-- Col 2: Bahia -->
+          <div class="footer-col">
+            <h4>BAHIA</h4>
+            <p>Rua Euvaldo Santos Leite, 189<br>Lauro de Freitas, BA</p>
+            <p style="margin-top: 10px;">+55 11 96715-3559</p>
+          </div>
+          
+          <!-- Col 3: São Paulo -->
+          <div class="footer-col">
+            <h4>SÃO PAULO</h4>
+            <p>Alameda Grajaú, 585<br>Alphaville, Barueri - SP</p>
+            <p style="margin-top: 10px;">+55 11 96715-3559</p>
+          </div>
+          
+          <!-- Col 4: Contato -->
+          <div class="footer-col">
+            <h4>CONTATO</h4>
+            <a href="mailto:contato@somosslim.com.br">contato@somosslim.com.br</a>
+            <a href="https://www.instagram.com/somosslim" target="_blank" style="margin-top: 10px;">Instagram</a>
+            <a href="http://wa.me/5511967153559" target="_blank" style="margin-top: 5px;">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="http://wa.me/5511967153559" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Modal Galeria (Genérico) -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="carousel-container">
+                <div class="carousel-main" id="carouselMain">
+                    <!-- Slides serão inseridos dinamicamente -->
+                </div>
+                <div class="carousel-counter" id="carouselCounter"></div>
+                <button class="nav-prev" id="prevSlide">&#10094;</button>
+                <button class="nav-next" id="nextSlide">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Estilos do Modal e Carrossel */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 20000;
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            position: relative;
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: transparent;
+            overflow: visible;
+            box-shadow: none;
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 30px; right: 30px;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+            z-index: 20001;
+            background: rgba(255,255,255,0.1);
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .carousel-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .description {
+            padding: 25px;
+            font-size: 18px;
+            color: #fff;
+            text-align: center;
+            background: transparent;
+            width: 100%;
+            margin: 10px 0 0;
+            border-top: none;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-prev, .nav-next {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 30px;
+            padding: 25px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 50%;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-prev { left: 30px; }
+        .nav-next { right: 30px; }
+        .na        .carousel-counter {
+            position: absolute;
+            bottom: 25px;
+            right: 0;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.6;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content { margin: 20px auto; width: 95%; }
+            .description { padding: 20px; font-size: 14px; }
+            .nav-prev, .nav-next { padding: 15px 10px; font-size: 20px; }
+            .nav-prev { left: 10px; }
+            .nav-next { right: 10px; }
+            .carousel-counter { bottom: 20px; font-size: 12px; }
+        }
+    </style>
+
+    <script>
+        const projectGalleries = {
+            '1': [
+                { src: 'p1_1.jpg', pt: 'Living room amplo com pé-direito duplo e integração com a natureza.', en: 'Spacious living room with double-height ceiling and nature integration.', es: 'Living amplo con doble altura e integración con la naturaleza.' },
+                { src: 'p1_2.jpg', pt: 'Fachada frontal destacando o design contemporâneo e volumetria.', en: 'Front facade highlighting contemporary design and volumetry.', es: 'Fachada frontal destacando el diseño contemporáneo y la volumetría.' },
+                { src: 'p1_3.jpg', pt: 'Piscina integrada ao paisagismo com área de convivência externa.', en: 'Pool integrated into the landscaping with outdoor living area.', es: 'Piscina integrada al paisajismo con área de convivencia externa.' },
+                { src: 'p1_4.jpg', pt: 'Entrada principal com elementos em madeira e iluminação cênica.', en: 'Main entrance with wood elements and scenic lighting.', es: 'Entrada principal con elementos en madera e iluminación escénica.' },
+                { src: 'p1_5.jpg', pt: 'Área gourmet externa ideal para momentos de lazer.', en: 'External gourmet area ideal for leisure moments.', es: 'Área gourmet externa ideal para momentos de ocio.' },
+                { src: 'p1_6.jpg', pt: 'Espaço lounge com fogueira externa para noites aconchegantes.', en: 'Lounge space with outdoor fire pit for cozy nights.', es: 'Espacio lounge con hoguera externa para noches acogedoras.' },
+                { src: 'p1_7.jpg', pt: 'Vista interna do living destacando a arquitetura fluida.', en: 'Internal view of the living room highlighting the fluid architecture.', es: 'Vista interna del living destacando la arquitectura fluida.' },
+                { src: 'p1_8.jpg', pt: 'Cozinha gourmet integrada com design minimalista e funcional.', en: 'Integrated gourmet kitchen with minimalist and functional design.', es: 'Cocina gourmet integrada con diseño minimalista y funcional.' },
+                { src: 'p1_9.jpg', pt: 'Adega climatizada e área de jantar para recepções sofisticadas.', en: 'Climate-controlled wine cellar and dining area for sophisticated receptions.', es: 'Bodega climatizada y área de comedor para recepciones sofisticadas.' },
+                { src: 'p1_10.jpg', pt: 'Detalhes do acabamento em madeira e integração visual.', en: 'Details of the wood finish and visual integration.', es: 'Detalles del acabado en madera e integración visual.' },
+                { src: 'p1_11.jpg', pt: 'Integração total entre a cozinha gourmet e a área externa.', en: 'Total integration between the gourmet kitchen and the outdoor area.', es: 'Integración total entre la cocina gourmet e a área externa.' }
+            ],
+            '2': [
+                { src: 'p2_1.jpg', pt: 'Vista da piscina com borda infinita e fachada moderna.', en: 'Infinity pool view and modern facade.', es: 'Vista de la piscina con borde infinito y fachada moderna.' },
+                { src: 'p2_2.jpg', pt: 'Área de convivência externa sob pergolado com vegetação.', en: 'Outdoor living area under pergola with greenery.', es: 'Área de convivencia externa bajo pérgola con vegetación.' },
+                { src: 'p2_3.jpg', pt: 'Entrada principal imponente com design contemporâneo.', en: 'Imposing main entrance with contemporary design.', es: 'Entrada principal imponente con diseño contemporáneo.' },
+                { src: 'p2_4.jpg', pt: 'Integração entre a área de lazer e a arquitetura da casa.', en: 'Integration between the leisure area and the house architecture.', es: 'Integración entre el área de ocio y la arquitectura de la casa.' },
+                { src: 'p2_5.jpg', pt: 'Fachada frontal destacando os volumes e materiais nobres.', en: 'Front facade highlighting volumes and noble materials.', es: 'Fachada frontal destacando los volúmenes y materiales nobles.' },
+                { src: 'p2_6.jpg', pt: 'Cozinha gourmet integrada com acabamentos em pedra e madeira.', en: 'Integrated gourmet kitchen with stone and wood finishes.', es: 'Cocina gourmet integrada con acabados en piedra y madera.' },
+                { src: 'p2_7.jpg', pt: 'Lounge privativo na piscina com vista para o mar.', en: 'Private pool lounge with ocean view.', es: 'Lounge privado en la piscina con vista al mar.' },
+                { src: 'p2_8.jpg', pt: 'Living room aconchegante com iluminação natural abundante.', en: 'Cozy living room with abundant natural light.', es: 'Living room acogedor con abundante luz natural.' },
+                { src: 'p2_9.jpg', pt: 'Área social com pé-direito duplo e design sofisticado.', en: 'Social area with double-height ceiling and sophisticated design.', es: 'Área social con doble altura y diseño sofisticado.' },
+                { src: 'p2_10.jpg', pt: 'Suíte master com design minimalista e atmosfera relaxante.', en: 'Master suite with minimalist design and relaxing atmosphere.', es: 'Suite principal con diseño minimalista y atmósfera relajante.' },
+                { src: 'p2_11.jpg', pt: 'Living room com obras de arte e arquitetura integrada.', en: 'Living room with artworks and integrated architecture.', es: 'Living room con obras de arte y arquitectura integrada.' },
+                { src: 'p2_12.jpg', pt: 'Dormitório de hóspedes com design moderno e acolhedor.', en: 'Guest bedroom with modern and cozy design.', es: 'Dormitorio de invitados con diseño moderno y acogedor.' },
+                { src: 'p2_13.jpg', pt: 'Escada escultural integrada ao design de interiores.', en: 'Sculptural staircase integrated into the interior design.', es: 'Escalera escultórica integrada al diseño de interiores.' },
+                { src: 'p2_14.jpg', pt: 'Lounge externo com vista para a piscina e o mar.', en: 'External lounge with view of the pool and the ocean.', es: 'Lounge externo con vista a la piscina y el mar.' }
+            ],
+            '3': [
+                { src: 'p3_1.jpg', pt: 'Vista aérea da Residência Infinity com piscina suspensa.', en: 'Aerial view of Residência Infinity with suspended pool.', es: 'Vista aérea de Residência Infinity con piscina suspendida.' },
+                { src: 'p3_2.jpg', pt: 'Fachada lateral destacando a volumetria e iluminação.', en: 'Side facade highlighting volumetry and lighting.', es: 'Fachada lateral destacando la volumetría e iluminación.' },
+                { src: 'p3_3.jpg', pt: 'Design futurista com linhas fluidas e materiais modernos.', en: 'Futuristic design with fluid lines and modern materials.', es: 'Diseño futurista con líneas fluidas y materiales modernos.' },
+                { src: 'p3_4.jpg', pt: 'Vista noturna realçando a arquitetura monumental.', en: 'Night view enhancing the monumental architecture.', es: 'Vista nocturna realzando la arquitectura monumental.' },
+                { src: 'p3_5.jpg', pt: 'Área de lazer completa com academia e lounge integrados.', en: 'Complete leisure area with integrated gym and lounge.', es: 'Área de ocio completa con gimnasio y lounge integrados.' },
+                { src: 'p3_6.jpg', pt: 'Cozinha gourmet com design ultra-moderno e integração total.', en: 'Gourmet kitchen with ultra-modern design and total integration.', es: 'Cocina gourmet con diseño ultra moderno e integración total.' },
+                { src: 'p3_7.jpg', pt: 'Living room com teto de vidro e integração visual com a piscina.', en: 'Living room with glass ceiling and visual integration with the pool.', es: 'Living room con techo de vidrio e integración visual con la piscina.' },
+                { src: 'p3_8.jpg', pt: 'Perspectiva aérea destacando o design arrojado e a piscina.', en: 'Aerial perspective highlighting the bold design and the pool.', es: 'Perspectiva aérea destacando el diseño audaz y la piscina.' },
+                { src: 'p3_9.jpg', pt: 'Interior sofisticado com iluminação cênica e design fluido.', en: 'Sophisticated interior with scenic lighting and fluid design.', es: 'Interior sofisticado con iluminación escénica y diseño fluido.' }
+            ],
+            '4': [
+                { src: 'p4_1.jpg', pt: 'Vista da área gourmet integrada com a piscina.', en: 'View of the gourmet area integrated with the pool.', es: 'Vista del área gourmet integrada con la piscina.' },
+                { src: 'p4_2.jpg', pt: 'Perspectiva aérea do deck de madeira e piscina.', en: 'Aerial perspective of the wooden deck and pool.', es: 'Perspectiva aérea de la cubierta de madera y piscina.' },
+                { src: 'p4_3.jpg', pt: 'Integração entre o living e a área de lazer externa.', en: 'Integration between the living room and the outdoor leisure area.', es: 'Integración entre el living y el área de ocio externa.' },
+                { src: 'p4_4.jpg', pt: 'Fachada frontal destacando a garagem e o design moderno.', en: 'Front facade highlighting the garage and modern design.', es: 'Fachada frontal destacando el garaje y el diseño moderno.' },
+                { src: 'p4_5.jpg', pt: 'Vista externa da residência com paisagismo integrado.', en: 'External view of the residence with integrated landscaping.', es: 'Vista externa de la residencia con paisajismo integrado.' }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('galleryModal');
+            const carouselMain = document.getElementById('carouselMain');
+            const carouselCounter = document.getElementById('carouselCounter');
+            const closeBtn = document.getElementById('closeModal');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            
+            let currentSlide = 0;
+            let currentGallery = [];
+
+            function updateCounter() {
+                const total = currentGallery.length;
+                const current = currentSlide + 1;
+                
+                // Pegar idioma atual para o "de" / "of"
+                const activeLang = document.querySelector('.lang-btn.active')?.getAttribute('data-lang') || 'pt';
+                const separator = activeLang === 'en' ? 'of' : 'de';
+                
+                carouselCounter.textContent = `${current} ${separator} ${total}`;
+            }
+
+            function renderGallery(projectId) {
+                currentGallery = projectGalleries[projectId] || [];
+                carouselMain.innerHTML = '';
+                
+                currentGallery.forEach((img, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = `slide ${index === 0 ? 'active' : ''}`;
+                    slide.innerHTML = `
+                        <img src="${img.src}" alt="Foto ${index + 1}">
+                        <p class="description" data-lang-pt="${img.pt}" data-lang-en="${img.en}" data-lang-es="${img.es}">${img.pt}</p>
+                    `;
+                    carouselMain.appendChild(slide);
+                });
+                
+                currentSlide = 0;
+                updateCounter();
+                if (typeof window.translatePage === 'function') window.translatePage();
+            }
+
+            function showSlide(index) {
+                const slides = document.querySelectorAll('.slide');
+                if (slides.length === 0) return;
+
+                slides.forEach(s => s.classList.remove('active'));
+                if (index >= slides.length) currentSlide = 0;
+                else if (index < 0) currentSlide = slides.length - 1;
+                else currentSlide = index;
+                
+                slides[currentSlide].classList.add('active');
+                updateCounter();
+            }
+
+            const closeModal = () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            };
+
+            const nextSlideFunc = () => {
+                currentSlide++;
+                showSlide(currentSlide);
+            };
+
+            const prevSlideFunc = () => {
+                currentSlide--;
+                showSlide(currentSlide);
+            };
+
+            // Event Delegation para os botões "Ver Detalhes"
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('view-btn') || e.target.closest('.project-item')) {
+                    const projectItem = e.target.closest('.project-item');
+                    if (projectItem) {
+                        const projectId = projectItem.getAttribute('data-project-id');
+                        if (projectId && projectGalleries[projectId]) {
+                            renderGallery(projectId);
+                            modal.style.display = 'block';
+                            document.body.style.overflow = 'hidden';
+                        }
+                    }
+                }
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            nextBtn.addEventListener('click', nextSlideFunc);
+            prevBtn.addEventListener('click', prevSlideFunc);
+
+            document.addEventListener('keydown', (e) => {
+                if (modal.style.display === 'block') {
+                    if (e.key === 'Escape') closeModal();
+                    if (e.key === 'ArrowRight') nextSlideFunc();
+                    if (e.key === 'ArrowLeft') prevSlideFunc();
+                }
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        });
+    </script>
+
+    <script src="../script.js"></script>
+</body>
+</html>
